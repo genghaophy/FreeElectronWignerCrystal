@@ -1,0 +1,179 @@
+{
+  "description": "Physical constants, experimental beam settings, numerical simulation protocols, and published QMC benchmarks for transient attobunched free-electron Wigner crystallization.",
+  "physical_constants": {
+    "c_m_s": 299792458.0,
+    "e_C": 1.602176634e-19,
+    "h_J_s": 6.62607015e-34,
+    "k_B_J_K": 1.380649e-23,
+    "m_e_kg": 9.1093837139e-31,
+    "eps_0_F_m": 8.8541878188e-12
+  },
+  "beam_and_pinem": {
+    "kinetic_energy_keV": 200.0,
+    "wavelength_nm": 800.0,
+    "phase_amplitude_g_range": [6.0, 10.0],
+    "illustrative_g": 8.0,
+    "effective_phase_path_um": 0.1,
+    "sheet_N_range": [10, 100],
+    "representative_N": 55,
+    "B_subtesla_T": [0.1, 0.3, 0.5],
+    "B_ref_T": 1.0,
+    "thermal_coupling_target_Gamma": 100.0,
+    "thin_sheet_aspect_ratio": 0.1,
+    "fig2_pinem_grid": {
+      "g": 20.0,
+      "sigma_db": 3.0,
+      "L_db": 16.0,
+      "N_wigner": 4096,
+      "t_star_wigner": 0.0003,
+      "x_window_wigner": 2.5,
+      "N_prop": 65536,
+      "N_t_star": 600,
+      "t_star_max": 0.0015,
+      "x_window_prop": 1.5
+    }
+  },
+  "classical_relaxation": {
+    "N": 120,
+    "seed": 42,
+    "init_sigma": 2.0,
+    "dt": 0.01,
+    "steps": 10000,
+    "noise_T0": 0.5,
+    "anneal_fraction": 0.6,
+    "delaunay_cutoff_factor": 1.8
+  },
+  "qmc_2d_trap": {
+    "N": 55,
+    "occupied_shells_M": 10,
+    "exact_free_energy": 385.0,
+    "slater_coulomb_coeff_C55": 597.7604115171089,
+    "trial_wavefunction": {
+      "alpha_orb": 0.7,
+      "b_jastrow": 0.64,
+      "cusp_coeff_rule": "kappa / 3",
+      "exact_cm_gaussian": true
+    },
+    "protocols": {
+      "energy_scan": {
+        "kappas": [0.0, 1.0, 10.0, 30.0, 60.0, 100.0],
+        "tau": 0.0025,
+        "walkers": 256,
+        "burn_time": 20.0,
+        "production_time": 80.0
+      },
+      "primary_1T": {
+        "B_T": 1.0,
+        "kappa": 685.6409513393246,
+        "tau": 0.00125,
+        "walkers": 512,
+        "burn_time": 100.0,
+        "production_time": 120.0,
+        "forward_lag_L": 0.5,
+        "bond_bulk_radius": 24.020100291845814,
+        "inner_align_fraction": 0.7,
+        "bond_cutoff_factor": 1.8,
+        "outer_ring_r0": 34.31442898835117,
+        "outer_ring_delta": 0.37995215488831746,
+        "xy_extent": 53.19330168436444,
+        "xy_bins": 121,
+        "q_extent": 3.1582923917163366,
+        "q_bins": 121
+      },
+      "subtesla": {
+        "B_T_list": [0.5, 0.3, 0.1],
+        "tau": 0.00125,
+        "walkers": 256,
+        "n_replicas": 4,
+        "forward_lag_L": 0.5
+      }
+    },
+    "published_benchmarks": {
+      "energy_vs_kappa": [
+        {
+          "kappa": 0.0,
+          "E_ub_per_N": 7.0,
+          "E_dmc_per_N": 7.0,
+          "E_dmc_sem_per_N": 0.0
+        },
+        {
+          "kappa": 1.0,
+          "E_ub_per_N": 16.337792212911044,
+          "E_dmc_per_N": 16.30047140539477,
+          "E_dmc_sem_per_N": 0.00019988660111494024
+        },
+        {
+          "kappa": 10.0,
+          "E_ub_per_N": 65.86497785253933,
+          "E_dmc_per_N": 64.88730474262141,
+          "E_dmc_sem_per_N": 0.0019001587256132716
+        },
+        {
+          "kappa": 30.0,
+          "E_ub_per_N": 136.09876935128517,
+          "E_dmc_per_N": 133.1251221513676,
+          "E_dmc_sem_per_N": 5.610147639923855e-06
+        },
+        {
+          "kappa": 60.0,
+          "E_ub_per_N": 215.775625251241,
+          "E_dmc_per_N": 210.30650898097,
+          "E_dmc_sem_per_N": 0.0011075022450809642
+        },
+        {
+          "kappa": 100.0,
+          "E_ub_per_N": 303.19536727541265,
+          "E_dmc_per_N": 294.96032337989294,
+          "E_dmc_sem_per_N": 0.0030052896657500896
+        },
+        {
+          "kappa": 685.6409513393246,
+          "E_ub_per_N": 1093.8104468716078,
+          "E_dmc_per_N": 1059.5391629504009,
+          "E_dmc_sem_per_N": 0.0030238048524056055
+        },
+        {
+          "kappa": 969.6427323024643,
+          "E_ub_per_N": 1378.0944979347114,
+          "E_dmc_per_N": 1334.499366043689,
+          "E_dmc_sem_per_N": 0.0007723047638807975
+        },
+        {
+          "kappa": 1251.8033846595001,
+          "E_ub_per_N": 1633.8992442964568,
+          "E_dmc_per_N": 1581.9373881599702,
+          "E_dmc_sem_per_N": 0.009692155319796579
+        },
+        {
+          "kappa": 2168.187063316941,
+          "E_ub_per_N": 2356.4656852726175,
+          "E_dmc_per_N": 2280.9532688469476,
+          "E_dmc_sem_per_N": 0.020837391919790747
+        }
+      ],
+      "subtesla_spatial_L0p5": [
+        {
+          "B_T": 0.1,
+          "mean_r2_over_lq2": 1549.93640812939,
+          "f_dimensionless": 27.83825073643628,
+          "psi6_mean": 0.7364167487586978,
+          "psi6_sem": 0.01353408438253084
+        },
+        {
+          "B_T": 0.3,
+          "mean_r2_over_lq2": 1065.4359105088788,
+          "f_dimensionless": 23.080683595908493,
+          "psi6_mean": 0.6831012906635957,
+          "psi6_sem": 0.02255107371937045
+        },
+        {
+          "B_T": 0.5,
+          "mean_r2_over_lq2": 895.5405588832607,
+          "f_dimensionless": 21.16058315457375,
+          "psi6_mean": 0.689421284193142,
+          "psi6_sem": 0.00228374755239238
+        }
+      ]
+    }
+  }
+}

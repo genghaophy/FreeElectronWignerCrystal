@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.DS_Store
+outputs/
+generated/
+*.npz
+*.png
+*.pdf
+*.svg
